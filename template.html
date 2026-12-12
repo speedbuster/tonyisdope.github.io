@@ -32,9 +32,7 @@
     "latitude": 4.8156,
     "longitude": 7.0498
   },
-  "areaServed": [
-    "Port Harcourt", "Lagos", "Abuja", "London", "Manchester", "Toronto", "Vancouver", "New York", "Houston", "Dubai", "Johannesburg", "Nairobi"
-  ],
+  "areaServed": "{{TARGET_MARKET}}",
   "sameAs": [
     "https://www.instagram.com/tonyisdope",
     "https://www.tiktok.com/@tony_isdope"
@@ -50,6 +48,7 @@
                 <ul class="desktop-nav">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="services.html">Services</a></li>
+                    <li><a href="case-studies.html">Case Studies</a></li>
                     <li><a href="blog.html">Blog</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
@@ -66,37 +65,56 @@
                 <p>{{SUBHEADING}}</p>
                 <div class="hero-actions">
                     <a href="contact.html" class="btn btn-secondary">Book a Strategy Session</a>
-                    <a href="https://wa.me/2349057666827?text=Hello%20TIDA,%20I%20need%20help%20with%20{{ENCODE_TITLE}}" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                    <a href="https://wa.me/2349057666827?text=Hello%20TIDA,%20I%20need%20help%20with%20{{ENCODE_TITLE}}" class="btn btn-primary" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
                 </div>
             </div>
         </section>
 
         <section class="services-overview">
             <div class="section-header">
-                <h2>Engineered for High-Growth {{TARGET_MARKET}} Brands</h2>
-                <p>We build predictable customer acquisition systems that turn ad spend into verified revenue.</p>
+                <h2>{{SERVICE_NAME}} Built for {{INDUSTRY_NAME}} in {{TARGET_MARKET}}</h2>
+                <p>{{INDUSTRY_CONTEXT}}</p>
             </div>
             <div class="services-grid">
                 <div class="service-card">
-                    <div class="icon-wrapper"><i class="fab fa-facebook-f"></i></div>
-                    <h3>Meta Ads Scaling</h3>
-                    <p>Precision-targeted Facebook & Instagram campaigns built for high-intent consumer markets.</p>
+                    <div class="icon-wrapper"><i class="fas fa-bullseye"></i></div>
+                    <h3>{{SERVICE_NAME}} Execution</h3>
+                    <p>{{SERVICE_DELIVERABLES}}</p>
                 </div>
                 <div class="service-card">
-                    <div class="icon-wrapper"><i class="fab fa-google"></i></div>
-                    <h3>Google Search & PPC</h3>
-                    <p>Capture high-intent search traffic looking for immediate services and products in {{TARGET_MARKET}}.</p>
+                    <div class="icon-wrapper"><i class="fas fa-chart-line"></i></div>
+                    <h3>{{INDUSTRY_NAME}} KPI Benchmarks</h3>
+                    <p>{{INDUSTRY_KPIS}}</p>
                 </div>
                 <div class="service-card">
                     <div class="icon-wrapper"><i class="fas fa-filter"></i></div>
-                    <h3>Sales Funnel Architecture</h3>
-                    <p>Conversion-optimized landing pages designed for seamless user experiences and high conversions.</p>
+                    <h3>Click-to-Close Funnel Architecture</h3>
+                    <p>Conversion-engineered landing pages, CRM routing, and attribution built specifically for buyers in {{TARGET_MARKET}}.</p>
                 </div>
+            </div>
+        </section>
+
+        <section class="services-overview" style="padding-top: 0;">
+            <div class="section-header">
+                <h2>Frequently Asked Questions: {{HEADING}}</h2>
+            </div>
+            <div class="services-grid">
+                {{FAQ_BLOCK}}
+            </div>
+        </section>
+
+        <section class="services-overview" style="padding-top: 0;">
+            <div class="section-header">
+                <h2>Explore Related Growth Solutions</h2>
+                <p>Navigate our core acquisition frameworks and regional hubs.</p>
+            </div>
+            <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+                {{RELATED_LINKS}}
             </div>
         </section>
     </main>
 
-    <div class="whatsapp-chat"><a href="https://wa.me/2349057666827" target="_blank"><img src="images/whatsapp-icon.png" alt="WhatsApp"></a></div>
+    <div class="whatsapp-chat"><a href="https://wa.me/2349057666827" target="_blank" rel="noopener"><img src="images/whatsapp-icon.png" alt="WhatsApp"></a></div>
 
     <footer style="background-color: #1a202c; color: #cbd5e0; padding: 40px 20px; text-align: center;">
         <p>&copy; 2026 Tonyisdope Digital Agency Limited (TIDA Ltd). All rights reserved.</p>
