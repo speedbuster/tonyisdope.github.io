@@ -121,5 +121,180 @@
     <footer style="background-color: #1a202c; color: #cbd5e0; padding: 40px 20px; text-align: center;">
         <p>&copy; 2026 Tonyisdope Digital Agency Limited (TIDA Ltd). All rights reserved.</p>
     </footer>
+    <style>
+  #tida-email-popup {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: min(360px, calc(100vw - 32px));
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    padding: 18px 20px;
+    z-index: 9999;
+    font-family: inherit;
+    display: none;
+  }
+  #tida-email-popup.is-visible {
+    display: block;
+  }
+  #tida-popup-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: #4b5563;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+  #tida-popup-close:hover {
+    background: #f3f4f6;
+    color: #111827;
+  }
+  #tida-email-popup h3 {
+    margin: 0 28px 6px 0;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  #tida-email-popup p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #4b5563;
+  }
+  #tida-popup-form {
+    display: flex;
+    gap: 8px;
+  }
+  #tida-popup-email {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  #tida-popup-submit {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #111827;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #tida-popup-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  #tida-popup-status {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #065f46;
+    min-height: 18px;
+  }
+  @media (max-width: 640px) {
+    #tida-email-popup {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: auto;
+      padding: 14px 16px;
+    }
+  }
+</style>
+
+<div id="tida-email-popup" role="dialog" aria-label="Email signup">
+  <button type="button" id="tida-popup-close" aria-label="Close popup">&times;</button>
+  <h3>Get weekly growth &amp; marketing notes</h3>
+  <p>Practical playbooks on leads, sales funnels, and scaling—straight to your inbox.</p>
+  <form id="tida-popup-form">
+    <input type="email" id="tida-popup-email" name="email" placeholder="Enter your email" required />
+    <button type="submit" id="tida-popup-submit">Join</button>
+  </form>
+  <div id="tida-popup-status"></div>
+</div>
+
+<script defer>
+  (function () {
+    const STORAGE_KEY = "tida_popup_state_v1";
+    const DELAY_MS = 12000; // Pops up after 12 seconds
+    const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbw0zeXiBrq_dFC-FHSpogE04v04KnWIXQmrFtk1NAzJBQQoGHbZ4y5cncW-f0gwfuNf/exec";
+
+    const popup = document.getElementById("tida-email-popup");
+    const closeBtn = document.getElementById("tida-popup-close");
+    const form = document.getElementById("tida-popup-form");
+    const emailInput = document.getElementById("tida-popup-email");
+    const submitBtn = document.getElementById("tida-popup-submit");
+    const statusEl = document.getElementById("tida-popup-status");
+
+    // Rule 1 & 2: Never show again if user already submitted ("submitted") or closed ("dismissed")
+    if (!popup || localStorage.getItem(STORAGE_KEY)) return;
+
+    const timer = setTimeout(() => {
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        popup.classList.add("is-visible");
+      }
+    }, DELAY_MS);
+
+    function closeWithoutSubmitting() {
+      clearTimeout(timer);
+      popup.classList.remove("is-visible");
+      localStorage.setItem(STORAGE_KEY, "dismissed");
+    }
+
+    closeBtn.addEventListener("click", closeWithoutSubmitting);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && popup.classList.contains("is-visible")) {
+        closeWithoutSubmitting();
+      }
+    });
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      submitBtn.disabled = true;
+      statusEl.style.color = "#374151";
+      statusEl.textContent = "Submitting...";
+
+      try {
+        await fetch(ENDPOINT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            email: email,
+            page: window.location.href
+          })
+        });
+
+        // Mark permanently completed so it never pops up again
+        localStorage.setItem(STORAGE_KEY, "submitted");
+        statusEl.style.color = "#065f46";
+        statusEl.textContent = "Confirmed! Check your inbox for our welcome email.";
+        form.style.display = "none";
+
+        setTimeout(() => {
+          popup.classList.remove("is-visible");
+        }, 2200);
+      } catch (err) {
+        submitBtn.disabled = false;
+        statusEl.style.color = "#b91c1c";
+        statusEl.textContent = "Network error—please try again.";
+      }
+    });
+  })();
+</script>
 </body>
 </html>
